@@ -1,124 +1,114 @@
 package app;
 
-import java.util.Random;
+import java.util.Arrays;
+import java.util.Scanner;
 
 public class Main {
 
     public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
 
-        int[][] matrix = new int[4][4];
-        Random random = new Random();
-
-        // заповнення матриці випадковими числами від 1 до 50
-        for (int i = 0; i < matrix.length; i++) {
-            for (int j = 0; j < matrix[i].length; j++) {
-                matrix[i][j] = random.nextInt(50) + 1;
-            }
-        }
-
-        // виведення матриці
-        System.out.println("Матриця 4x4:");
-        for (int i = 0; i < matrix.length; i++) {
-            for (int j = 0; j < matrix[i].length; j++) {
-                System.out.printf("%4d", matrix[i][j]);
-            }
-            System.out.println();
-        }
-
-        int evenRowsSum = 0;
-        int oddRowsSum = 0;
-        long evenColumnsProduct = 1;
-        long oddColumnsProduct = 1;
-
-        // сума елементів у парних і непарних рядках
-        for (int i = 0; i < matrix.length; i++) {
-            for (int j = 0; j < matrix[i].length; j++) {
-                if (i % 2 == 0) {
-                    evenRowsSum += matrix[i][j];
-                } else {
-                    oddRowsSum += matrix[i][j];
-                }
-            }
-        }
-
-        // добуток елементів у парних і непарних стовпцях
-        for (int j = 0; j < matrix[0].length; j++) {
-            for (int i = 0; i < matrix.length; i++) {
-                if (j % 2 == 0) {
-                    evenColumnsProduct *= matrix[i][j];
-                } else {
-                    oddColumnsProduct *= matrix[i][j];
-                }
-            }
-        }
+        // 1
+        System.out.print("1. Введіть ціле число: ");
+        int number = scanner.nextInt();
+        printSquare(number);
 
         System.out.println();
-        System.out.println("Сума елементів у парних рядках (рядок 0, 2): " + evenRowsSum);
-        System.out.println("Сума елементів у непарних рядках (рядок 1, 3): " + oddRowsSum);
-        System.out.println("Добуток елементів у парних стовпцях (стовпець 0, 2): " + evenColumnsProduct);
-        System.out.println("Добуток елементів у непарних стовпцях (стовпець 1, 3): " + oddColumnsProduct);
 
-        // перевірка на магічний квадрат
-        boolean isMagicSquare = true;
-
-        int magicSum = 0;
-        for (int j = 0; j < matrix[0].length; j++) {
-            magicSum += matrix[0][j];
-        }
-
-        // перевірка сум рядків
-        for (int i = 0; i < matrix.length; i++) {
-            int rowSum = 0;
-            for (int j = 0; j < matrix[i].length; j++) {
-                rowSum += matrix[i][j];
-            }
-            if (rowSum != magicSum) {
-                isMagicSquare = false;
-                break;
-            }
-        }
-
-        // перевірка сум стовпців
-        if (isMagicSquare) {
-            for (int j = 0; j < matrix[0].length; j++) {
-                int columnSum = 0;
-                for (int i = 0; i < matrix.length; i++) {
-                    columnSum += matrix[i][j];
-                }
-                if (columnSum != magicSum) {
-                    isMagicSquare = false;
-                    break;
-                }
-            }
-        }
-
-        // перевірка головної діагоналі
-        if (isMagicSquare) {
-            int mainDiagonalSum = 0;
-            for (int i = 0; i < matrix.length; i++) {
-                mainDiagonalSum += matrix[i][i];
-            }
-            if (mainDiagonalSum != magicSum) {
-                isMagicSquare = false;
-            }
-        }
-
-        // перевірка побічної діагоналі
-        if (isMagicSquare) {
-            int secondaryDiagonalSum = 0;
-            for (int i = 0; i < matrix.length; i++) {
-                secondaryDiagonalSum += matrix[i][matrix.length - 1 - i];
-            }
-            if (secondaryDiagonalSum != magicSum) {
-                isMagicSquare = false;
-            }
-        }
+        // 2
+        double radius = 3.5;
+        double height = 10.0;
+        double volume = calculateCylinderVolume(radius, height);
+        System.out.println("2. Об'єм циліндра з радіусом " + radius +
+                " і висотою " + height + " дорівнює " + volume + ".");
 
         System.out.println();
-        if (isMagicSquare) {
-            System.out.println("Матриця є магічним квадратом");
-        } else {
-            System.out.println("Матриця не є магічним квадратом");
+
+        // 3
+        int[] numbers = {10, 20, 30, 40, 50};
+        int sum = sumArray(numbers);
+        System.out.println("3. Масив чисел: " + Arrays.toString(numbers));
+        System.out.println("Сума всіх елементів масиву дорівнює " + sum + ".");
+
+        System.out.println();
+
+        // clearing the buffer after nextInt()
+        scanner.nextLine();
+
+        // 4
+        System.out.print("4. Введіть рядок: ");
+        String text = scanner.nextLine();
+        String reversedText = reverseString(text);
+        System.out.println("Рядок в зворотньому порядку: " + reversedText);
+
+        System.out.println();
+
+        // 5
+        System.out.print("5. Введіть a: ");
+        int a = scanner.nextInt();
+        System.out.print("Введіть b: ");
+        int b = scanner.nextInt();
+        int powerResult = power(a, b);
+        System.out.println("Результат " + a + "^" + b + " дорівнює " + powerResult + ".");
+
+        System.out.println();
+
+        // clearing the buffer after nextInt()
+        scanner.nextLine();
+
+        // 6
+        System.out.print("6. Введіть ціле число n: ");
+        int n = scanner.nextInt();
+        scanner.nextLine();
+        System.out.print("Введіть текстовий рядок: ");
+        String repeatText = scanner.nextLine();
+        printTextNTimes(n, repeatText);
+
+        scanner.close();
+    }
+
+    // 1
+    public static void printSquare(int number) {
+        int square = number * number;
+        System.out.println("Квадрат числа " + number + " дорівнює " + square + ".");
+    }
+
+    // 2
+    public static double calculateCylinderVolume(double radius, double height) {
+        return Math.PI * radius * radius * height;
+    }
+
+    // 3
+    public static int sumArray(int[] array) {
+        int sum = 0;
+        for (int num : array) {
+            sum += num;
+        }
+        return sum;
+    }
+
+    // 4
+    public static String reverseString(String text) {
+        String reversed = "";
+        for (int i = text.length() - 1; i >= 0; i--) {
+            reversed += text.charAt(i);
+        }
+        return reversed;
+    }
+
+    // 5
+    public static int power(int a, int b) {
+        int result = 1;
+        for (int i = 1; i <= b; i++) {
+            result *= a;
+        }
+        return result;
+    }
+
+    // 6
+    public static void printTextNTimes(int n, String text) {
+        for (int i = 0; i < n; i++) {
+            System.out.println(text);
         }
     }
 }
