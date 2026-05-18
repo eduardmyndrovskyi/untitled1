@@ -4,25 +4,23 @@ public class Main {
 
     public static void main(String[] args) {
 
-        Person person1 = new Person("John", 30, "Інженер");
-        Person person2 = new Person("Mary", 25, "Вчитель");
-        Person person3 = new Person("Bob", 35, "Лікар");
+        Employee employee = new Employee(
+                "Іван Петренко",
+                "Менеджер",
+                "ivan@gmail.com",
+                "+380991234567",
+                30
+        );
 
-        System.out.println("1.");
-        person1.printInfo();
-        person2.printInfo();
-        person3.printInfo();
+        System.out.println("ПІБ: " + employee.getFullName());
+        System.out.println("Посада: " + employee.getPosition());
+        System.out.println("Email: " + employee.getEmail());
+        System.out.println("Телефон: " + employee.getPhone());
+        System.out.println("Вік: " + employee.getAge());
 
         System.out.println();
 
-        Person person4 = new Person("Alice", 28, "Архітектор");
-
-        System.out.println("2.");
-        person4.printInfo();
-
-        person4.setProfession("Дизайнер");
-
-        System.out.println("(Після оновлення професії)");
-        person4.printInfo();
+        Car car = new Car();
+        car.start();
     }
 }
