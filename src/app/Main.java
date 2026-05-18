@@ -3,71 +3,78 @@ package app;
 public class Main {
 
     public static void main(String[] args) {
+        Printer printer = new ConsolePrinter();
 
-        Shape[] shapes = new Shape[3];
-        shapes[0] = new Circle(5);
-        shapes[1] = new Triangle(4, 6);
-        shapes[2] = new Square(7);
+        Printer.Message message1 = new Printer.Message("Привіт усім!", "Іван");
+        Printer.Message message2 = new Printer.Message("Це анонімне повідомлення", null);
+        Printer.Message message3 = new Printer.Message(null, null);
+        Printer.Message message4 = new Printer.Message("Ще одне повідомлення", "");
+        Printer.Message message5 = new Printer.Message("", "");
 
-        System.out.println("Площа кола: " + shapes[0].getArea());
-        System.out.println("Площа трикутника: " + shapes[1].getArea());
-        System.out.println("Площа квадрата: " + shapes[2].getArea());
-        System.out.println();
-        System.out.println("Сумарна площа всіх фігур: " + getTotalArea(shapes));
+        printer.print(message1);
+        printer.print(message2);
+        printer.print(message3);
+        printer.print(message4);
+        printer.print(message5);
     }
+}
 
-    public static double getTotalArea(Shape[] shapes) {
-        double totalArea = 0;
+interface Printer {
 
-        for (Shape shape : shapes) {
-            totalArea += shape.getArea();
+    void print(Message message);
+
+    public static class Message {
+        private String text;
+        private String sender;
+
+        public Message(String text, String sender) {
+            this.text = text;
+            this.sender = sender;
         }
 
-        return totalArea;
+        public String getText() {
+            return text;
+        }
+
+        public void setText(String text) {
+            this.text = text;
+        }
+
+        public String getSender() {
+            return sender;
+        }
+
+        public void setSender(String sender) {
+            this.sender = sender;
+        }
     }
 }
 
-interface Shape {
-    double getArea();
-}
-
-class Circle implements Shape {
-    private double radius;
-
-    public Circle(double radius) {
-        this.radius = radius;
-    }
+class ConsolePrinter implements Printer {
 
     @Override
-    public double getArea() {
-        return Math.PI * radius * radius;
-    }
-}
-
-class Triangle implements Shape {
-    private double base;
-    private double height;
-
-    public Triangle(double base, double height) {
-        this.base = base;
-        this.height = height;
-    }
-
-    @Override
-    public double getArea() {
-        return 0.5 * base * height;
-    }
-}
-
-class Square implements Shape {
-    private double side;
-
-    public Square(double side) {
-        this.side = side;
+    public void print(Message message) {
+        if (isEmpty(message.getText()) && isEmpty(message.getSender())) {
+            Runnable emptyMessageHandler = new Runnable() {
+                @Override
+                public void run() {
+                    System.out.println("Опрацьовується пусте повідомлення від анонімного користувача...");
+                }
+            };
+            emptyMessageHandler.run();
+        } else if (isEmpty(message.getSender())) {
+            System.out.println("Анонімний користувач відправив повідомлення: " + safeText(message.getText()));
+        } else {
+            System.out.println("Користувач " + message.getSender() +
+                    " відправив повідомлення: " + safeText(message.getText()));
+        }
     }
 
-    @Override
-    public double getArea() {
-        return side * side;
+    private boolean isEmpty(String value) {
+        return value == null || value.trim().isEmpty();
+    }
+
+    private String safeText(String text) {
+        return text == null ? "" : text;
     }
 }
