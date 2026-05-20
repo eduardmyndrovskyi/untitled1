@@ -5,23 +5,21 @@ public class Main {
     public static void main(String[] args) {
         Printer printer = new ConsolePrinter();
 
-        Printer.Message message1 = new Printer.Message("Привіт усім!", "Іван");
-        Printer.Message message2 = new Printer.Message("Це анонімне повідомлення", null);
-        Printer.Message message3 = new Printer.Message(null, null);
-        Printer.Message message4 = new Printer.Message("Ще одне повідомлення", "");
-        Printer.Message message5 = new Printer.Message("", "");
+        ConsolePrinter.Message message1 = new ConsolePrinter.Message("Привіт усім!", "Іван");
+        ConsolePrinter.Message message2 = new ConsolePrinter.Message("Це анонімне повідомлення", null);
+        ConsolePrinter.Message message3 = new ConsolePrinter.Message(null, null);
 
         printer.print(message1);
         printer.print(message2);
         printer.print(message3);
-        printer.print(message4);
-        printer.print(message5);
     }
 }
 
 interface Printer {
+    void print(ConsolePrinter.Message message);
+}
 
-    void print(Message message);
+class ConsolePrinter implements Printer {
 
     public static class Message {
         private String text;
@@ -48,13 +46,10 @@ interface Printer {
             this.sender = sender;
         }
     }
-}
-
-class ConsolePrinter implements Printer {
 
     @Override
     public void print(Message message) {
-        if (isEmpty(message.getText()) && isEmpty(message.getSender())) {
+        if (message.getText() == null && message.getSender() == null) {
             Runnable emptyMessageHandler = new Runnable() {
                 @Override
                 public void run() {
@@ -62,19 +57,11 @@ class ConsolePrinter implements Printer {
                 }
             };
             emptyMessageHandler.run();
-        } else if (isEmpty(message.getSender())) {
-            System.out.println("Анонімний користувач відправив повідомлення: " + safeText(message.getText()));
+        } else if (message.getSender() == null || message.getSender().isEmpty()) {
+            System.out.println("Анонімний користувач відправив повідомлення: " + message.getText());
         } else {
-            System.out.println("Користувач " + message.getSender() +
-                    " відправив повідомлення: " + safeText(message.getText()));
+            System.out.println("Користувач " + message.getSender()
+                    + " відправив повідомлення: " + message.getText());
         }
-    }
-
-    private boolean isEmpty(String value) {
-        return value == null || value.trim().isEmpty();
-    }
-
-    private String safeText(String text) {
-        return text == null ? "" : text;
     }
 }
